@@ -1,0 +1,14 @@
+{{- define "header" -}}
+// Code generated; DO NOT EDIT.
+package {{ .Pkg }}
+{{- end -}}
+
+{{- define "structs" }}
+{{ range .Types }}
+type {{ .Name }} struct {
+	{{- range .Fields }}
+	{{ .Name }} {{ .Type }}
+	{{- end }}
+}
+{{ end }}
+{{- end }}

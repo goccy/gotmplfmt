@@ -1,0 +1,17 @@
+package {{ .Pkg }}
+
+// Exercises trailing inline actions that render as Go comments at execution.
+
+func Build(ctx context.Context, req *Request) (*Response, error) {
+	{{- range .Steps }}
+	{{ .VarName }}, err := s.{{ .FuncName }}(ctx, {{ .Arg }}) {{ .Comment }}
+	if err != nil {
+		return nil, err
+	}
+	{{- end }}
+	return &Response{
+		{{- range .Fields }}
+		{{ .Name }}: {{ .Value }}, {{ .Comment }}
+		{{- end }}
+	}, nil
+}

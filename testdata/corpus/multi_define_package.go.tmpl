@@ -1,0 +1,21 @@
+{{ define "file_a" }}
+package alpha
+
+import "fmt"
+
+func A() {
+	fmt.Println("a: {{ .Name }}")
+}
+{{ end }}
+
+{{ define "file_b" }}
+package beta
+
+import "io"
+
+type B struct {
+	W io.Writer
+}
+
+func (b *B) Name() string { return {{ .Name }} }
+{{ end }}
