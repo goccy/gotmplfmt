@@ -1,0 +1,9 @@
+{{ template "header" . }}
+
+import "fmt"
+
+func main() {
+{{ if .WithLog }}
+fmt.Println("hello")
+{{ end }}
+}

@@ -1,0 +1,17 @@
+package {{ .Pkg }}
+
+// Exercises long else-if chains.
+
+func Classify(x int) string {
+	{{- if .UseA }}
+	return "A"
+	{{- else if .UseB }}
+	return "B"
+	{{- else if .UseC }}
+	return "C"
+	{{- else if .UseD }}
+	return "D"
+	{{- else }}
+	return "default"
+	{{- end }}
+}
